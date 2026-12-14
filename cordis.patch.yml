@@ -1,0 +1,17 @@
+# Bundle patch layer for dsh-usage-charts.
+#
+# The profile loader inserts this row when the bundle is registered as a
+# profile bundle. Every key below is editable from the profile's own
+# cordis.patch.yml by targeting `id: usage-panel` — the user layer wins over
+# this bundle layer, and a target row's `config` is replaced wholesale.
+- insert:
+    - id: usage-panel
+      name: dsh-usage-charts
+      config:
+        # Milliseconds a scan result is reused before session files are checked
+        # again. Window/dimension switches never trigger a rescan inside this TTL.
+        cacheTtlMs: 8000
+        # Rows in the ranking table (1-50).
+        topN: 10
+        # Weekly columns in the calendar heatmap.
+        maxHeatmapWeeks: 52

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Usage statistics",
+    "description": "Cross-session token usage panel: 7/30/90/365-day and all-time windows, per-model / per-conversation / per-workspace / per-tool breakdowns, daily stacked chart, 52-week heatmap, drill-down ranking, and peak/off-peak cost estimates."
+  }
+}

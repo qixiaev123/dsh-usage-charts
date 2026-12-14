@@ -1,0 +1,7 @@
+# Build and test artifacts (not part of the shipped bundle)
+node_modules/
+.dev/
+*.log
+
+# Harness loads lib/ directly; keep it committed/readable but generated
+# lib/ is intentionally NOT ignored so an installed link always has artifacts.

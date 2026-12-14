@@ -1,0 +1,208 @@
+/**
+ * Client-side locale dictionaries for dsh-usage-charts.
+ *
+ * The Harness Client locale service owns the active language: `apply()` registers
+ * these dictionaries and each slot registration names this namespace, so the
+ * slot runtime hands the component a bound `t`.
+ *
+ * @module dsh-usage-charts/client/locale
+ */
+
+/** Namespace passed to `ctx.locale.register` and slot registrations. */
+export const LOCALE_NS = 'usage-panel';
+
+/** Simplified Chinese dictionary (key-set source of truth). */
+export const zh: Record<string, string> = {
+  'panel.title': '用量统计',
+  'panel.subtitle': '跨会话 token 用量、费用估算与活跃度概览',
+  'panel.refresh': '刷新',
+  'panel.updated': '更新于 {time}',
+  'panel.loading': '加载中…',
+  'panel.error': '用量数据加载失败',
+  'panel.retry': '重试',
+  'panel.estimateBadge': '估算值',
+  'panel.empty': '当前窗口暂无用量数据',
+  'panel.settingsHint': '这里展示所有会话的 token 用量统计；数据由 Host 侧聚合，切换时间窗口不会重新扫描日志。',
+
+  'window.label': '时间窗口',
+  'window.7d': '近 7 天',
+  'window.30d': '近 30 天',
+  'window.90d': '近 90 天',
+  'window.365d': '近 365 天',
+  'window.all': '全部',
+
+  'dim.label': '分类维度',
+  'dim.model': '按模型',
+  'dim.session': '按对话',
+  'dim.workspace': '按工作区',
+  'dim.tool': '按工具',
+
+  'card.total': '总 token',
+  'card.input': '输入',
+  'card.output': '输出',
+  'card.cacheRead': '缓存命中',
+  'card.cacheWrite': '缓存写',
+  'card.calls': '调用次数',
+  'card.cost': '估算费用',
+  'card.sessions': '会话数',
+  'card.hitRate': '缓存命中率',
+  'card.peak': '高峰时段 token',
+  'card.offPeak': '空闲时段 token',
+
+  'chart.title': '每日用量',
+  'chart.hint': '按天堆叠的柱状图，每段为一个分类；悬停查看当日明细。',
+  'chart.hintLine': '每个分类一条折线（Codex 风格）；悬停查看当日各分类明细，点击图例可临时隐藏该分类。',
+  'chart.mode.label': '图表类型',
+  'chart.mode.bar': '柱状图',
+  'chart.mode.line': '折线图',
+  'chart.toggleSeries': '点击切换该分类显隐',
+  'chart.zoom.label': '纵轴缩放',
+  'chart.zoom.in': '放大纵轴（按用量）',
+  'chart.zoom.out': '缩小纵轴',
+  'chart.zoom.reset': '重置',
+  'chart.zoom.fit': '自适应',
+  'chart.zoom.hint': '按用量缩放纵轴：＋ 放大、− 缩小、重置回到自适应；也可以 Ctrl/⌘ + 滚轮',
+  'chart.clipped': '↑ 超出纵轴（已裁剪）',
+  'chart.empty': '当前窗口没有可绘制的用量',
+  'chart.other': '其他',
+  'chart.drillPrefix': '已下钻：',
+  'chart.drillClear': '清除下钻',
+  'chart.calls': '调用',
+  'chart.tokens': 'token',
+
+  'heatmap.title': '近 52 周活跃度',
+  'heatmap.hint': '每一格为北京时间的一天；悬停查看当日总量、调用次数与分类占比。',
+  'heatmap.less': '少',
+  'heatmap.more': '多',
+  'heatmap.total': '当日总量',
+  'heatmap.calls': '调用次数',
+  'heatmap.share': '分类占比',
+  'heatmap.noData': '无调用',
+
+  'table.title': '排行榜',
+  'table.rank': '#',
+  'table.name': '名称',
+  'table.input': '输入',
+  'table.output': '输出',
+  'table.cacheRead': '缓存命中',
+  'table.cacheWrite': '缓存写',
+  'table.total': '总 token',
+  'table.calls': '调用次数',
+  'table.cost': '估算费用',
+  'table.share': '占比',
+  'table.empty': '暂无排行数据',
+  'table.hint': '点击任意一行可下钻，只看该条目的每日曲线。',
+  'table.truncated': '仅显示前 {top} 项（共 {total} 项）',
+  'table.toolCalls': '工具调用次数',
+
+  'notes.title': '统计说明',
+  'notes.estimateTitle': '费用估算',
+  'notes.estimatePeak': '高峰：北京时间周一至周五 9:00–12:00、14:00–18:00（法定节假日按配置排除）；空闲价为高峰价的一半。',
+  'notes.estimatePrice': '日志不含价格，单价来自插件配置；未配置单价的模型不计入估算。',
+  'notes.dimensionTool': '按工具维度：同一次补全（同一 turn/step）里请求的多个工具均摊该次 token，调用次数为真实工具调用次数。',
+  'notes.dataSource': '数据来源：$DSH_HOME/sessions 下的会话日志，Host 侧增量解析与聚合。',
+
+  'error.load': '无法读取用量数据：{message}',
+  'unit.requests': '次请求',
+  'unit.toolCalls': '次工具调用',
+};
+
+/** English dictionary (same keys as {@link zh}). */
+export const en: Record<string, string> = {
+  'panel.title': 'Usage',
+  'panel.subtitle': 'Cross-session token usage, cost estimate and activity overview',
+  'panel.refresh': 'Refresh',
+  'panel.updated': 'Updated {time}',
+  'panel.loading': 'Loading…',
+  'panel.error': 'Failed to load usage data',
+  'panel.retry': 'Retry',
+  'panel.estimateBadge': 'estimate',
+  'panel.empty': 'No usage recorded in this window',
+  'panel.settingsHint':
+    'Token usage across every session. Aggregation happens on the Host, so switching windows never re-scans the logs.',
+
+  'window.label': 'Window',
+  'window.7d': 'Last 7 days',
+  'window.30d': 'Last 30 days',
+  'window.90d': 'Last 90 days',
+  'window.365d': 'Last 365 days',
+  'window.all': 'All time',
+
+  'dim.label': 'Dimension',
+  'dim.model': 'By model',
+  'dim.session': 'By conversation',
+  'dim.workspace': 'By workspace',
+  'dim.tool': 'By tool',
+
+  'card.total': 'Total tokens',
+  'card.input': 'Input',
+  'card.output': 'Output',
+  'card.cacheRead': 'Cache hit',
+  'card.cacheWrite': 'Cache write',
+  'card.calls': 'Calls',
+  'card.cost': 'Estimated cost',
+  'card.sessions': 'Sessions',
+  'card.hitRate': 'Cache hit rate',
+  'card.peak': 'Peak-hour tokens',
+  'card.offPeak': 'Off-peak tokens',
+
+  'chart.title': 'Daily usage',
+  'chart.hint': 'Stacked bars per day, one segment per category; hover for the day breakdown.',
+  'chart.hintLine': 'One line per category (Codex style); hover for the day breakdown, click a legend item to hide that series.',
+  'chart.mode.label': 'Chart type',
+  'chart.mode.bar': 'Bars',
+  'chart.mode.line': 'Lines',
+  'chart.toggleSeries': 'Click to show or hide this series',
+  'chart.zoom.label': 'Y-axis zoom',
+  'chart.zoom.in': 'Magnify the usage axis',
+  'chart.zoom.out': 'Shrink the usage axis',
+  'chart.zoom.reset': 'Reset',
+  'chart.zoom.fit': 'Fit',
+  'chart.zoom.hint': 'Scale the usage axis: ＋ magnifies, − shrinks, Reset fits the data; Ctrl/⌘ + wheel also works',
+  'chart.clipped': '↑ above axis (clipped)',
+  'chart.empty': 'Nothing to draw in this window',
+  'chart.other': 'Other',
+  'chart.drillPrefix': 'Drilled into: ',
+  'chart.drillClear': 'Clear drill-down',
+  'chart.calls': 'Calls',
+  'chart.tokens': 'tokens',
+
+  'heatmap.title': 'Last 52 weeks',
+  'heatmap.hint': 'Each cell is one Beijing-time day; hover for totals, calls and category shares.',
+  'heatmap.less': 'Less',
+  'heatmap.more': 'More',
+  'heatmap.total': 'Day total',
+  'heatmap.calls': 'Calls',
+  'heatmap.share': 'Category shares',
+  'heatmap.noData': 'No calls',
+
+  'table.title': 'Ranking',
+  'table.rank': '#',
+  'table.name': 'Name',
+  'table.input': 'Input',
+  'table.output': 'Output',
+  'table.cacheRead': 'Cache hit',
+  'table.cacheWrite': 'Cache write',
+  'table.total': 'Total tokens',
+  'table.calls': 'Calls',
+  'table.cost': 'Est. cost',
+  'table.share': 'Share',
+  'table.empty': 'No ranking data',
+  'table.hint': 'Click a row to drill into that item’s daily curve.',
+  'table.truncated': 'Showing top {top} of {total} items',
+  'table.toolCalls': 'Tool calls',
+
+  'notes.title': 'How these numbers are produced',
+  'notes.estimateTitle': 'Cost estimate',
+  'notes.estimatePeak':
+    'Peak: Beijing time Mon–Fri 09:00–12:00 and 14:00–18:00 (configured holidays excluded); off-peak is half the peak price.',
+  'notes.estimatePrice':
+    'Logs carry no prices. Unit prices come from plugin configuration; models without a price are excluded from the estimate.',
+  'notes.dimensionTool':
+    'Tool dimension: a completion’s tokens are split evenly across the tools requested in the same turn/step, while call counts are real tool calls.',
+  'notes.dataSource': 'Source: session logs under $DSH_HOME/sessions, parsed and aggregated incrementally on the Host.',
+
+  'error.load': 'Could not read usage data: {message}',
+  'unit.requests': 'requests',
+  'unit.toolCalls': 'tool calls',
+};
